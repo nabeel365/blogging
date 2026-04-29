@@ -2,14 +2,14 @@
 
 import { cn } from '@/lib/utils';
 
-interface BadgeProps {
+interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
   variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error';
   size?: 'sm' | 'md';
   className?: string;
 }
 
-export function Badge({ children, variant = 'default', size = 'sm', className }: BadgeProps) {
+export function Badge({ children, variant = 'default', size = 'sm', className, ...props }: BadgeProps) {
   const variants = {
     default: 'bg-[var(--surface-elevated)] text-[var(--text-secondary)]',
     primary: 'bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]',
@@ -32,6 +32,7 @@ export function Badge({ children, variant = 'default', size = 'sm', className }:
         sizes[size],
         className
       )}
+      {...props}
     >
       {children}
     </span>

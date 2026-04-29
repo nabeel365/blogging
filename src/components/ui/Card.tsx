@@ -11,8 +11,8 @@ interface CardProps {
 }
 
 export function Card({ children, className, hover = false, onClick }: CardProps) {
-  const Component = hover ? motion.div : 'div';
-  const hoverProps = hover
+  const Component: any = hover ? motion.div : 'div';
+  const hoverProps: any = hover
     ? {
         whileHover: { y: -4 },
         transition: { type: 'spring', stiffness: 300, damping: 20 },
